@@ -1,22 +1,123 @@
 @import 'tailwindcss';
 
-/* 디자인 토큰은 3단계(Figma Make 분석 후)에서 채운다. */
+/*
+ * 디자인 토큰 (Figma Make 결과물 기준)
+ * - 색은 아래 토큰만 쓴다. Tailwind 기본 팔레트(neutral-50 등)는 꺼 두었다.
+ * - radius는 Tailwind 기본값이 디자인과 같다: rounded-sm 4px, rounded-md 6px, rounded-lg 8px.
+ * - 간격은 Tailwind 기본 4px 단위를 쓰고, 레이아웃 치수만 이름을 붙인다.
+ */
+@theme {
+  /* ── 색상 ───────────────────────────── */
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+
+  /* 강조 */
+  --color-accent: #2f5bff;
+  --color-accent-strong: #2448d1; /* 호버, 배지 글자 */
+  --color-accent-soft: #ecf0ff; /* 아이콘 박스, 배지 배경 */
+
+  /* 본문 글자 */
+  --color-ink: #171717;
+  --color-ink-soft: #343438; /* 태그 글자 */
+  --color-muted: #55565a;
+  --color-subtle: #77777b; /* 비활성 캐러셀 점 */
+
+  /* 선 */
+  --color-rule: #e3e3e5;
+  --color-rule-strong: #d5d5d8; /* 외곽선 버튼, 캐러셀 점 무늬 */
+
+  /* 면 */
+  --color-surface: #fafafa; /* 카드 안 박스, 호버 */
+  --color-surface-sunken: #f5f5f6; /* 태그, 캐러셀 배경 */
+
+  /* 사이드바·모바일 헤더(어두운 면) */
+  --color-sidebar: #121212;
+  --color-sidebar-hover: #242424;
+  --color-sidebar-line: #343434;
+  --color-sidebar-avatar: #414141;
+  --color-sidebar-button-line: #4b4b4b;
+  --color-sidebar-fg: #e1e1e1;
+  --color-sidebar-fg-muted: #bdbdbd;
+  --color-sidebar-fg-subtle: #a5a5a5;
+
+  /* ── 글자 크기 (Tailwind 기본 xs 12 · sm 14 · base 16 · lg 18 · 2xl 24 과 함께 사용) ── */
+  --text-nav: 0.9375rem; /* 15px 목차, 직무 */
+  --text-nav--line-height: 1.5;
+  --text-project-title: 1.5625rem; /* 25px */
+  --text-project-title--line-height: 1.25;
+  --text-heading: 1.75rem; /* 28px 섹션 제목(모바일) */
+  --text-heading--line-height: 1.25;
+  --text-heading-lg: 2rem; /* 32px 섹션 제목(sm 이상), Contact 문구 */
+  --text-heading-lg--line-height: 1.25;
+  --text-name: 2.125rem; /* 34px 사이드바 이름 */
+  --text-name--line-height: 1;
+  --text-display: clamp(1.6875rem, 8.05vw, 2.25rem); /* 27–36px About 헤드라인(모바일) */
+  --text-display--line-height: 1.17;
+  --text-display-md: 3rem; /* 48px */
+  --text-display-md--line-height: 1.17;
+  --text-display-lg: 3.5rem; /* 56px */
+  --text-display-lg--line-height: 1.17;
+
+  /* ── 자간 (기본 tracking-tight -0.025em, tracking-widest 0.1em 과 함께 사용) ── */
+  --tracking-name: -0.06em;
+  --tracking-display: -0.055em;
+  --tracking-heading: -0.04em;
+  --tracking-eyebrow: 0.12em; /* 01 / ABOUT */
+  --tracking-label: 0.15em; /* ON THIS PAGE */
+
+  /* ── 행간 ───────────────────────────── */
+  --leading-body: 1.7;
+
+  /* ── 레이아웃 치수 ───────────────────── */
+  --spacing-sidebar: 280px; /* w-sidebar, lg:ml-sidebar */
+  --spacing-header: 64px; /* 모바일 헤더 높이 h-header */
+  --spacing-avatar: 88px; /* 사이드바 프로필 사진 size-avatar */
+  --container-content: 840px; /* 본문 최대 너비 max-w-content */
+}
+
+/* 글꼴: next/font가 <html>에 주는 변수를 참조하므로 inline으로 둔다.
+   font-mono는 Tailwind 기본 시스템 모노 스택을 그대로 쓴다(폰트 파일 추가 없음). */
 @theme inline {
   --font-sans: var(--font-pretendard);
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
 
-body {
-  word-break: keep-all;
-  overflow-wrap: break-word;
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    line-height: var(--leading-body);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /*
+   * 포커스 링: 기본은 accent. 어두운 면(사이드바 등)에서는
+   * 컨테이너에 [--focus-ring:var(--color-white)] 를 주면 흰색으로 바뀐다.
+   */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, var(--color-accent));
+    outline-offset: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
