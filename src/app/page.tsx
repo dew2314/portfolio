@@ -1,6 +1,11 @@
+import { Footer } from '@/components/layout/Footer';
 import { MobileHeader } from '@/components/layout/MobileHeader';
-import { formatIndex, SECTIONS } from '@/components/layout/sections';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { About } from '@/components/sections/About';
+import { Contact } from '@/components/sections/Contact';
+import { Education } from '@/components/sections/Education';
+import { Projects } from '@/components/sections/Projects';
+import { Skills } from '@/components/sections/Skills';
 
 export default function Home() {
   return (
@@ -18,23 +23,15 @@ export default function Home() {
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto max-w-content pt-25 pb-12 outline-none lg:pt-17.5"
+          className="mx-auto max-w-content pt-25 outline-none lg:pt-17.5"
         >
-          {/* 임시 섹션: 레이아웃·목차 이동 확인용. 6단계에서 실제 섹션으로 교체한다. */}
-          {SECTIONS.map(({ id, label }, index) => (
-            <section
-              key={id}
-              id={id}
-              aria-labelledby={`${id}-title`}
-              className="min-h-[80vh] scroll-mt-24 border-b border-rule py-8 lg:scroll-mt-16"
-            >
-              <h2 id={`${id}-title`} className="text-heading font-bold tracking-heading">
-                <span className="mr-3 font-mono text-sm text-accent">{formatIndex(index + 1)}</span>
-                {label}
-              </h2>
-            </section>
-          ))}
+          <About />
+          <Education />
+          <Skills />
+          <Projects />
+          <Contact />
         </main>
+        <Footer />
       </div>
     </>
   );
