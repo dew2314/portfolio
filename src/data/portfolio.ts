@@ -88,6 +88,7 @@ export const portfolio: Portfolio = {
           cause: '조회와 삭제가 따로 실행되어, 삭제하는 순간의 상태를 다시 확인하지 않음',
           solution: '삭제 쿼리에 대기 상태 조건 추가, 상태가 바뀌면 취소 불가 예외 처리',
           result: '이미 심사된 신청은 삭제되지 않으며, PR 리뷰를 반영해 경합 상황을 테스트로 검증',
+          prUrl: 'https://github.com/pickma-fe/pickma/pull/297',
         },
         {
           title: '흩어진 쿼리 키와 캐시 무효화 규칙',
@@ -96,7 +97,7 @@ export const portfolio: Portfolio = {
           solution:
             'Query Key Factory와 계층형 키로 통합, 리뷰 반영해 admin 네임스페이스 분리·prefix 통일',
           result: '키와 무효화 범위를 한곳에서 관리하고, queryKey 형식 검증 테스트로 실수를 방지',
-          prUrl: 'https://github.com/pickma-fe/pickma/pull/190',
+          prUrl: 'https://github.com/pickma-fe/pickma/pull/196',
         },
         {
           title: '주문 관리 데이터 왜곡',
@@ -105,6 +106,7 @@ export const portfolio: Portfolio = {
           solution: '필터 변경 시 페이지 초기화, 전체 카운트용 쿼리 분리',
           result:
             '필터를 바꾸면 첫 페이지부터 보이고, 전체 주문 수는 필터와 관계없이 정확하게 표시',
+          prUrl: 'https://github.com/pickma-fe/pickma/pull/170',
         },
         {
           title: '이미지 미리보기 메모리 누수',
@@ -113,6 +115,7 @@ export const portfolio: Portfolio = {
             '이미지를 바꾸거나 화면을 떠날 때 이전 blob URL을 해제하지 않았고, state로 관리해 정리 시점이 어긋남',
           solution: 'cleanup 추가, ref로 관리하고 제출할 URL은 해제 대상에서 제외',
           result: '교체·이탈 시 메모리가 해제되고, 제출할 이미지는 그대로 유지',
+          prUrl: 'https://github.com/pickma-fe/pickma/pull/57',
         },
         {
           title: '접근성 개선',
@@ -121,6 +124,7 @@ export const portfolio: Portfolio = {
           solution:
             'Input aria 속성·label 연결, 파일 업로드 키보드 조작, aria-live 결과 안내, 에러 화면 role=alert, focus-visible 정리',
           result: '키보드와 스크린 리더로도 입력 상태와 처리 결과를 알 수 있도록 개선',
+          prUrl: 'https://github.com/pickma-fe/pickma/pull/13',
         },
       ],
     },
@@ -151,7 +155,7 @@ export const portfolio: Portfolio = {
           cause: '진행도를 조회한 뒤 갱신하는 사이에 다른 요청이 끼어듦',
           solution: '진행도 전진 로직의 갱신 조건 수정',
           result: '요청이 겹쳐도 진행도가 한 번만 반영됨',
-          prUrl: 'https://github.com/MENHERING/menhering-app/pull/53',
+          prUrl: 'https://github.com/MENHERING/menhering-app/pull/63',
         },
         {
           title: '보상 중복 획득 취약점',
@@ -159,7 +163,7 @@ export const portfolio: Portfolio = {
           cause: '제출된 답안과 이미 받은 보상인지를 서버에서 검증하지 않음',
           solution: 'Supabase RPC 갱신 조건 수정, 서버 측 답안 검증 추가',
           result: '잘못된 요청이 진행도와 보상에 반영되지 않음',
-          prUrl: 'https://github.com/MENHERING/menhering-app/pull/68',
+          prUrl: 'https://github.com/MENHERING/menhering-app/pull/77',
         },
         {
           title: '에러가 무한 로딩처럼 보이는 문제',
@@ -167,7 +171,7 @@ export const portfolio: Portfolio = {
           cause: '화면 분기 순서 오류, 학습 API 3종의 응답 형식 불일치',
           solution: '분기 순서 수정, 응답 형식 통일',
           result: '조회에 실패하면 에러 상태가 정상적으로 표시됨',
-          prUrl: 'https://github.com/MENHERING/menhering-app/pull/68',
+          prUrl: 'https://github.com/MENHERING/menhering-app/pull/77',
         },
         {
           title: '다음 난이도로 승급되지 않는 문제',
