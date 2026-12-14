@@ -27,14 +27,14 @@ export const portfolio: Portfolio = {
   },
 
   education: [
+    { period: '2022.03 – 2026.02', title: '수원대학교 정보보호학과 졸업', type: 'education' },
     {
       period: '2026.03 – 2026.10',
       title: 'KT Cloud TECH UP 프론트엔드 부트캠프',
       type: 'education',
     },
-    { period: '2026', title: 'KT Cloud TECH UP 팀 프로젝트 우수상', type: 'award' },
     { period: '2026.06', title: 'SQLD', type: 'certificate' },
-    { period: '2022.03 – 2026.02', title: '수원대학교 정보보호학과 졸업', type: 'education' },
+    { period: '2026.10', title: 'KT Cloud TECH UP 팀 프로젝트 우수상', type: 'award' },
   ],
 
   skills: [
