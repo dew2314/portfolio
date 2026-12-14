@@ -17,9 +17,10 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const titleId = `project-${project.id}-title`;
-  const slides: Slide[] = project.images.map((src, position) => ({
+  const slides: Slide[] = project.images.map(({ src, alt }) => ({
     src,
-    alt: `${project.name} 화면 ${position + 1}`,
+    alt: `${project.name} ${alt}`,
+    caption: alt,
     exists: publicFileExists(src),
   }));
   const metadata = [

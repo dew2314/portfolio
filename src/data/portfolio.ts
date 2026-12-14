@@ -69,9 +69,18 @@ export const portfolio: Portfolio = {
       ],
       github: 'https://github.com/dew2314/pickma',
       images: [
-        '/images/projects/pickma-1.png',
-        '/images/projects/pickma-2.png',
-        '/images/projects/pickma-3.png',
+        {
+          src: '/images/projects/pickma-orders.png',
+          alt: '주문 관리 화면: 상태별 통계 카드, 필터·검색, 주문 목록',
+        },
+        {
+          src: '/images/projects/pickma-products.png',
+          alt: '상품 관리 화면: 판매 상태별 통계, 필터, 상품 테이블',
+        },
+        {
+          src: '/images/projects/pickma-menus.png',
+          alt: '메뉴 관리 화면: 카테고리 필터와 메뉴 테이블',
+        },
       ],
       contributions: [
         '주문 관리: 수락·취소·환불, 상태별 통계 카드, 필터·검색, 서버 사이드 페이지네이션',
@@ -138,9 +147,15 @@ export const portfolio: Portfolio = {
       stack: ['Next.js', 'TypeScript', 'TanStack Query', 'Supabase', 'PostgreSQL'],
       github: 'https://github.com/MENHERING/menhering-app',
       images: [
-        '/images/projects/menhering-1.png',
-        '/images/projects/menhering-2.png',
-        '/images/projects/menhering-3.png',
+        {
+          src: '/images/projects/menhering-roadmap.png',
+          alt: '학습 로드맵과 난이도 선택·잠금 화면',
+        },
+        { src: '/images/projects/menhering-quiz.png', alt: '퀴즈 풀이, 정답 해설, 시간 초과 화면' },
+        {
+          src: '/images/projects/menhering-result.png',
+          alt: '클리어 보상, 실패 결과, 친구 랭킹 화면',
+        },
       ],
       contributions: [
         '학습 로드맵, 레슨 퀴즈, 결과 화면(성공·실패·시간 초과)',
@@ -186,7 +201,7 @@ export const portfolio: Portfolio = {
     },
     {
       id: 'oishe',
-      name: '오이쉬',
+      name: '오이쉬에',
       badge: 'KT Cloud TECH UP 우수상',
       summary: 'AI 추천을 결합한 신선식품 모바일 웹 커머스 (마켓컬리 벤치마킹)',
       period: '2026.08 – 2026.10',
@@ -203,9 +218,15 @@ export const portfolio: Portfolio = {
       ],
       github: 'https://github.com/5issue/total-client',
       images: [
-        '/images/projects/oishe-1.png',
-        '/images/projects/oishe-2.png',
-        '/images/projects/oishe-3.png',
+        { src: '/images/projects/oishe-home.png', alt: '홈, 검색, 검색 결과 화면' },
+        {
+          src: '/images/projects/oishe-fridge.png',
+          alt: 'MY 냉장고 화면: 보관 상품 목록, 채워넣기·보관 TIP 바텀시트',
+        },
+        {
+          src: '/images/projects/oishe-recipe.png',
+          alt: 'MY 레시피 화면: AI 추천 레시피, 레시피 상세, 최근 본 레시피',
+        },
       ],
       contributions: [
         'ESLint·Prettier·Husky·commitlint와 GitHub Actions CI(lint/typecheck/format/build) 구성',

@@ -51,6 +51,13 @@ export interface ProblemCase {
   prUrl?: string;
 }
 
+export interface ProjectImage {
+  /** public/ 기준 경로. 파일이 없으면 플레이스홀더. */
+  src: string;
+  /** 대체 텍스트 (프로젝트명은 화면에서 앞에 붙인다) */
+  alt: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -62,8 +69,8 @@ export interface Project {
   role: string;
   stack: string[];
   github: string;
-  /** 썸네일 캐러셀 이미지 (public/ 기준 경로). 파일이 없으면 플레이스홀더. */
-  images: string[];
+  /** 썸네일 캐러셀 이미지 */
+  images: ProjectImage[];
   contributions: string[];
   cases: ProblemCase[];
 }
