@@ -104,6 +104,11 @@
     outline: 2px solid var(--focus-ring, var(--color-accent));
     outline-offset: 4px;
   }
+
+  /* 모달(모바일 목차)이 열려 있는 동안 배경 스크롤 잠금 */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

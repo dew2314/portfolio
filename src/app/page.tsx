@@ -1,61 +1,41 @@
-// 임시 페이지: 디자인 토큰 확인용. 5단계(레이아웃)에서 교체한다.
-const swatches = [
-  'bg-accent',
-  'bg-accent-strong',
-  'bg-accent-soft',
-  'bg-ink',
-  'bg-ink-soft',
-  'bg-muted',
-  'bg-subtle',
-  'bg-rule',
-  'bg-rule-strong',
-  'bg-surface',
-  'bg-surface-sunken',
-  'bg-sidebar',
-  'bg-sidebar-hover',
-  'bg-sidebar-line',
-  'bg-sidebar-avatar',
-  'bg-sidebar-button-line',
-  'bg-sidebar-fg',
-  'bg-sidebar-fg-muted',
-  'bg-sidebar-fg-subtle',
-];
+import { MobileHeader } from '@/components/layout/MobileHeader';
+import { formatIndex, SECTIONS } from '@/components/layout/sections';
+import { Sidebar } from '@/components/layout/Sidebar';
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-content p-8">
-      <h1 className="text-display font-extrabold tracking-display sm:text-display-md lg:text-display-lg">
-        데이터가 바뀌는 순간과 <span className="text-accent">프론트엔드 개발자</span>
-      </h1>
-      <p className="mt-4 text-heading font-bold tracking-heading sm:text-heading-lg">
-        Section heading
-      </p>
-      <p className="text-project-title font-bold">Project title</p>
-      <p className="text-name font-bold tracking-name">강이슬</p>
-      <p className="text-nav font-medium">Navigation 15px</p>
-      <p className="font-mono text-xs tracking-eyebrow text-muted uppercase">01 / About</p>
-      <p className="font-mono text-xs tracking-label text-muted">ON THIS PAGE</p>
-      <ul className="mt-6 grid grid-cols-4 gap-2 sm:grid-cols-6">
-        {swatches.map((swatch) => (
-          <li key={swatch} className="text-xs text-muted">
-            <span className={`block h-10 rounded-md border border-rule ${swatch}`} />
-            {swatch.replace('bg-', '')}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 flex gap-4 bg-sidebar p-4 [--focus-ring:var(--color-white)]">
-        <span className="size-avatar rounded-full bg-sidebar-avatar" />
-        <button
-          type="button"
-          className="rounded-lg border border-sidebar-button-line px-3 text-white"
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
+      >
+        본문 바로가기
+      </a>
+      <Sidebar />
+      <MobileHeader />
+
+      <div className="px-5 sm:px-9 lg:ml-sidebar">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto max-w-content pt-25 pb-12 outline-none lg:pt-17.5"
         >
-          포커스 링(흰색)
-        </button>
+          {/* 임시 섹션: 레이아웃·목차 이동 확인용. 6단계에서 실제 섹션으로 교체한다. */}
+          {SECTIONS.map(({ id, label }, index) => (
+            <section
+              key={id}
+              id={id}
+              aria-labelledby={`${id}-title`}
+              className="min-h-[80vh] scroll-mt-24 border-b border-rule py-8 lg:scroll-mt-16"
+            >
+              <h2 id={`${id}-title`} className="text-heading font-bold tracking-heading">
+                <span className="mr-3 font-mono text-sm text-accent">{formatIndex(index + 1)}</span>
+                {label}
+              </h2>
+            </section>
+          ))}
+        </main>
       </div>
-      <button type="button" className="mt-4 rounded-lg border border-rule-strong px-3">
-        포커스 링(accent)
-      </button>
-      <div className="mt-4 h-header w-sidebar bg-surface-sunken" />
-    </main>
+    </>
   );
 }
