@@ -27,7 +27,8 @@ export interface About {
   highlights: Highlight[];
 }
 
-export type EducationType = 'education' | 'award' | 'certificate';
+/** degree: 학력(학위), education: 교육(부트캠프 등) */
+export type EducationType = 'degree' | 'education' | 'award' | 'certificate';
 
 export interface EducationItem {
   period: string;

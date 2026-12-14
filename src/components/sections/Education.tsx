@@ -3,6 +3,7 @@ import type { EducationType } from '@/types/portfolio';
 import { Section, SectionHeader } from '@/components/ui/SectionHeader';
 
 const typeLabels: Record<EducationType, string> = {
+  degree: '학력',
   education: '교육',
   award: '수상',
   certificate: '자격',
