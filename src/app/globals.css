@@ -43,6 +43,8 @@
   /* ── 글자 크기 (Tailwind 기본 xs 12 · sm 14 · base 16 · lg 18 · 2xl 24 과 함께 사용) ── */
   --text-nav: 0.9375rem; /* 15px 목차, 직무 */
   --text-nav--line-height: 1.5;
+  --text-meta: 0.9375rem; /* 15px 보조 정보: 기간·구분, 캡션, 관련 PR 링크 */
+  --text-meta--line-height: 1.6;
   --text-project-title: 1.5625rem; /* 25px */
   --text-project-title--line-height: 1.25;
   --text-heading: 1.75rem; /* 28px 섹션 제목(모바일) */

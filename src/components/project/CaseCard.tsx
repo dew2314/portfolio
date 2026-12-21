@@ -9,28 +9,31 @@ const fields = [
   { key: 'result', label: '결과' },
 ] as const satisfies readonly { key: keyof ProblemCase; label: string }[];
 
-/** 문제 해결 케이스: [문제] [원인] [해결] [결과] + 관련 PR */
+/**
+ * 문제 해결 케이스: 문제 → 원인 → 해결 → 결과를 위에서 아래로 한 줄씩 + 관련 PR.
+ * 포트폴리오에서 가장 오래 읽히는 부분이라 본문 크기(16px)와 진한 색으로 둔다.
+ */
 export function CaseCard({ number, study }: { number: number; study: ProblemCase }) {
   return (
-    <article className="rounded-lg border border-rule bg-surface px-4 py-3.5">
-      <h5 className="text-sm font-semibold">
-        <span className="mr-1 font-mono text-xs font-medium text-accent">
+    <article className="rounded-lg border border-rule bg-surface px-4 py-4 sm:px-5">
+      <h5 className="font-bold">
+        <span className="mr-1.5 font-mono text-xs font-medium text-accent">
           {formatIndex(number)}
         </span>{' '}
         {study.title}
       </h5>
-      <dl className="mt-3 grid gap-x-3 gap-y-2 sm:grid-cols-2">
+      <dl className="mt-3 space-y-2">
         {fields.map(({ key, label }) => (
-          <div key={key} className="flex gap-2 text-sm text-muted">
-            <dt className="shrink-0 font-semibold text-ink">[{label}]</dt>
-            <dd className="min-w-0">{study[key]}</dd>
+          <div key={key} className="grid grid-cols-[2.75rem_1fr] gap-x-2 leading-7">
+            <dt className="font-semibold text-ink">{label}</dt>
+            <dd className="min-w-0 text-ink-soft">{study[key]}</dd>
           </div>
         ))}
       </dl>
       {study.prUrl && (
         <ExternalLink
           href={study.prUrl}
-          className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+          className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-meta font-medium text-accent hover:underline"
         >
           관련 PR 보기<span className="sr-only">: {study.title}</span>
         </ExternalLink>

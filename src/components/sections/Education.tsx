@@ -19,12 +19,12 @@ export function Education() {
             key={title}
             className="grid grid-cols-[minmax(6.5rem,0.36fr)_1fr] gap-x-3 sm:grid-cols-[10rem_1fr] sm:gap-x-4"
           >
-            <p className="pt-4 font-mono text-sm leading-6 font-medium tracking-tight text-muted">
+            <p className="pt-4 font-mono text-meta font-medium tracking-tight text-muted">
               {period}
             </p>
             <div className="relative border-l border-rule py-3.5 pl-4 before:absolute before:top-6 before:-left-1 before:size-[7px] before:rounded-full before:bg-accent sm:pl-6">
               <p className="font-semibold">{title}</p>
-              <p className="text-sm text-muted">{typeLabels[type]}</p>
+              <p className="text-meta text-muted">{typeLabels[type]}</p>
             </div>
           </li>
         ))}
