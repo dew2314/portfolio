@@ -56,19 +56,21 @@ npm run format:check   # Prettier 포맷 검사
 ## 폴더 구조
 
 ```text
-src/
-  app/          레이아웃, 페이지, 전역 스타일, 폰트, OG 이미지
-  components/
-    layout/     사이드바, 모바일 헤더·메뉴, 목차, 푸터
-    sections/   About, Education, Skills, Projects, Contact
-    project/    프로젝트 카드, 사진 캐러셀, 문제 해결 사례
-    ui/         태그, 링크, 버튼 등 공통 컴포넌트
-  data/         portfolio.ts: 화면에 보이는 모든 내용
-  hooks/        스크롤 위치 감지, 클립보드 복사
-  types/        내용 데이터 타입
-public/images/  프로필 사진, 프로젝트 스크린샷
-scripts/        폰트 서브셋 생성 스크립트
-assets/fonts/   서브셋의 원본 폰트
+.
+├── src/
+│   ├── app/             레이아웃, 페이지, 전역 스타일, 폰트, OG 이미지
+│   ├── components/
+│   │   ├── layout/      사이드바, 모바일 헤더·메뉴, 목차, 푸터
+│   │   ├── sections/    About, Education, Skills, Projects, Contact
+│   │   ├── project/     프로젝트 카드, 사진 캐러셀, 문제 해결 사례
+│   │   └── ui/          태그, 링크, 버튼 등 공통 컴포넌트
+│   ├── data/            portfolio.ts: 화면에 보이는 모든 내용
+│   ├── hooks/           스크롤 위치 감지, 클립보드 복사
+│   ├── lib/             빌드 시 이미지 파일 확인
+│   └── types/           내용 데이터 타입
+├── public/images/       프로필 사진, 프로젝트 스크린샷
+├── scripts/             폰트 서브셋 생성 스크립트
+└── assets/fonts/        서브셋의 원본 폰트
 ```
 
 ## 내용 수정
