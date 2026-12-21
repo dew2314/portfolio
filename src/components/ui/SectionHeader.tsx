@@ -58,7 +58,7 @@ export function SectionHeader({ id, detail }: { id: SectionId; detail?: string }
   );
 }
 
-/** 섹션 공통 래퍼: id, 제목 연결, 고정 헤더만큼 스크롤 여백 */
+/** 섹션 공통 래퍼: id, 제목 연결, 스크롤 여백(모바일은 html의 scroll-padding-top이 고정 헤더 높이를 더한다) */
 export function Section({
   id,
   labelledBy = `${id}-title`,
@@ -74,7 +74,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`scroll-mt-24 lg:scroll-mt-16 ${className}`}
+      className={`scroll-mt-8 lg:scroll-mt-16 ${className}`}
     >
       {children}
     </section>

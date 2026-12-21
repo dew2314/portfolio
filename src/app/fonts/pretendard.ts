@@ -1,14 +1,10 @@
 import localFont from 'next/font/local';
 
-// Pretendard KS X 1001 서브셋(한글 2,350자 + 라틴). 라이선스: ./Pretendard-LICENSE.txt (SIL OFL 1.1)
+// Pretendard Variable(굵기 45~920을 파일 하나로). 사이트에서 쓰는 글자만 남긴 서브셋이다(scripts/subset-fonts.mjs가 생성, prebuild에서 자동 실행).
+// 원본(가변 폰트 전체)은 assets/fonts에 있다. 라이선스: ./Pretendard-LICENSE.txt (SIL OFL 1.1)
 export const pretendard = localFont({
-  src: [
-    { path: './Pretendard-Regular.subset.woff2', weight: '400', style: 'normal' },
-    { path: './Pretendard-Medium.subset.woff2', weight: '500', style: 'normal' },
-    { path: './Pretendard-SemiBold.subset.woff2', weight: '600', style: 'normal' },
-    { path: './Pretendard-Bold.subset.woff2', weight: '700', style: 'normal' },
-    { path: './Pretendard-ExtraBold.subset.woff2', weight: '800', style: 'normal' },
-  ],
+  src: './PretendardVariable.woff2',
+  weight: '45 920',
   variable: '--font-pretendard',
   display: 'swap',
   fallback: [
