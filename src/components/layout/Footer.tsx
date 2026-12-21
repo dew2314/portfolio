@@ -5,7 +5,10 @@ import { ICON_STROKE } from '@/components/ui/icon';
 export function Footer() {
   const { name, role } = portfolio.profile;
   return (
-    <footer className="mx-auto mt-12 flex max-w-content items-center justify-between gap-3 border-t border-rule pt-4 pb-12 text-sm text-muted">
+    <footer
+      data-scroll-spy-end
+      className="mx-auto mt-12 flex max-w-content items-center justify-between gap-3 border-t border-rule pt-4 pb-12 text-sm text-muted"
+    >
       <p>
         {name} · {role}
       </p>

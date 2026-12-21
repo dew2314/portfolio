@@ -7,7 +7,11 @@ import { TagList } from '@/components/ui/Tag';
 import { publicFileExists } from '@/lib/public-file';
 import type { Project } from '@/types/portfolio';
 import { CaseCard } from './CaseCard';
+import { MoreCases } from './MoreCases';
 import { ThumbnailCarousel, type Slide } from './ThumbnailCarousel';
+
+/** 처음부터 펼쳐 보여 줄 문제 해결 케이스 수. 나머지는 "더 보기"로 접는다. */
+const VISIBLE_CASES = 2;
 
 interface ProjectCardProps {
   project: Project;
@@ -23,6 +27,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     caption: alt,
     exists: publicFileExists(src),
   }));
+  const visibleCases = project.cases.slice(0, VISIBLE_CASES);
+  const foldedCases = project.cases.slice(VISIBLE_CASES);
   const metadata = [
     { label: '기간', value: project.period },
     { label: '팀 구성', value: project.team },
@@ -81,12 +87,22 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
         <div className="mt-6 border-t border-rule pt-5">
           <h4 className="mb-3 font-bold">문제 해결</h4>
-          {/* 6단계: 모두 펼친 상태. 7단계에서 앞의 2개만 보이고 나머지는 "더 보기"로 접는다. */}
           <div className="space-y-2">
-            {project.cases.map((study, position) => (
+            {visibleCases.map((study, position) => (
               <CaseCard key={study.title} number={position + 1} study={study} />
             ))}
           </div>
+          {foldedCases.length > 0 && (
+            <MoreCases
+              id={`project-${project.id}-more-cases`}
+              count={foldedCases.length}
+              projectName={project.name}
+            >
+              {foldedCases.map((study, position) => (
+                <CaseCard key={study.title} number={VISIBLE_CASES + position + 1} study={study} />
+              ))}
+            </MoreCases>
+          )}
         </div>
       </div>
     </article>
