@@ -38,13 +38,101 @@ export const portfolio: Portfolio = {
   ],
 
   skills: [
-    { category: 'Language', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS'] },
-    { category: 'Framework', items: ['React', 'Next.js'] },
-    { category: 'State·Data', items: ['TanStack Query', 'Zustand', 'React Hook Form', 'Zod'] },
-    { category: 'UI', items: ['Tailwind CSS', 'Headless UI', 'Storybook'] },
-    { category: 'Backend', items: ['Supabase', 'PostgreSQL'] },
-    { category: 'Quality', items: ['Vitest', 'ESLint', 'Prettier', 'Husky', 'GitHub Actions'] },
-    { category: 'Collaboration', items: ['Git', 'GitHub', 'CodeRabbit', 'Figma'] },
+    {
+      category: 'Language',
+      items: [
+        { name: 'TypeScript', note: '픽마·멘헤링·오이쉬에 세 프로젝트 모두 TypeScript로 개발' },
+        {
+          name: 'JavaScript',
+          note: '픽마 PWA 서비스 워커(캐시·푸시 알림), 오이쉬에 SVG→React 아이콘 변환 스크립트 작성',
+        },
+        {
+          name: 'HTML',
+          note: '픽마: label·aria 연결, aria-live 안내, 에러 화면 role=alert 등 접근성 개선',
+        },
+        {
+          name: 'CSS',
+          note: '오이쉬에: Figma 토큰을 CSS 변수로 옮기고 다크 모드·그라데이션 토큰 추가',
+        },
+      ],
+    },
+    {
+      category: 'Framework',
+      items: [
+        { name: 'React', note: '세 프로젝트의 화면과 공통 컴포넌트 개발' },
+        { name: 'Next.js', note: '세 프로젝트 모두 Next.js로 개발, 픽마는 PWA 앱 래핑까지 구현' },
+      ],
+    },
+    {
+      category: 'State·Data',
+      items: [
+        {
+          name: 'TanStack Query',
+          note: '픽마: Query Key Factory와 계층형 키로 캐시 무효화 규칙 통합',
+        },
+        {
+          name: 'Zustand',
+          note: '픽마: API 연동 전 메뉴 등록·수정·삭제 상태를 Zustand 스토어로 관리',
+        },
+        {
+          name: 'React Hook Form',
+          note: '픽마: 메뉴 등록·상품 수정·판매자 등록 폼을 Controller로 구성',
+        },
+        { name: 'Zod', note: '픽마: 같은 폼들의 입력 검증을 Zod 스키마와 zodResolver로 연결' },
+      ],
+    },
+    {
+      category: 'UI',
+      items: [
+        { name: 'Tailwind CSS', note: '픽마 백오피스와 오이쉬에 디자인 시스템 스타일링' },
+        {
+          name: 'Headless UI',
+          note: '픽마: 공통 Modal·Input을 Headless UI로 구성하고 다이얼로그 접근성 개선',
+        },
+        { name: 'Storybook', note: '오이쉬에: Storybook a11y·vitest 애드온과 CI 검증 단계 추가' },
+      ],
+    },
+    {
+      category: 'Backend',
+      items: [
+        {
+          name: 'Supabase',
+          note: '멘헤링: RPC 갱신 조건 수정과 서버 측 답안 검증으로 보상 중복 획득 차단',
+        },
+        { name: 'PostgreSQL', note: '멘헤링: 학습 진행도 경쟁 조건(TOCTOU) 해결' },
+      ],
+    },
+    {
+      category: 'Quality',
+      items: [
+        { name: 'Vitest', note: '오이쉬에: Storybook vitest 애드온으로 컴포넌트 검증' },
+        { name: 'ESLint', note: '오이쉬에: ESLint 설정과 CI lint 단계 구성' },
+        { name: 'Prettier', note: '오이쉬에: Prettier 설정과 CI format 검사 구성' },
+        {
+          name: 'Husky',
+          note: '오이쉬에: Husky·commitlint로 커밋 전 검사와 커밋 메시지 규칙 적용',
+        },
+        {
+          name: 'GitHub Actions',
+          note: '오이쉬에: PR마다 lint·typecheck·format·build를 실행하는 CI 구성',
+        },
+      ],
+    },
+    {
+      category: 'Collaboration',
+      items: [
+        { name: 'Git', note: '오이쉬에: develop 기반 브랜치 전략으로 전환' },
+        { name: 'GitHub', note: '오이쉬에 PR·이슈 템플릿 구성, 세 프로젝트 모두 PR 기반 협업' },
+        {
+          name: 'CodeRabbit',
+          note: '픽마·멘헤링·오이쉬에: CodeRabbit 자동 리뷰 피드백을 PR에 반영',
+        },
+        {
+          name: 'Figma',
+          note: '오이쉬에: Figma 시안과 디자인 토큰 기준으로 디자인 시스템·화면 구현, 디자인 QA 반영',
+        },
+      ],
+    },
   ],
 
   projects: [

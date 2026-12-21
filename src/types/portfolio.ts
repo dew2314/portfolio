@@ -35,9 +35,15 @@ export interface EducationItem {
   type: EducationType;
 }
 
+export interface SkillItem {
+  name: string;
+  /** 어디서 어떻게 써 봤는지 한 줄 (마우스를 올리거나 누르면 보인다) */
+  note?: string;
+}
+
 export interface SkillGroup {
   category: string;
-  items: string[];
+  items: SkillItem[];
 }
 
 export interface ProblemCase {
