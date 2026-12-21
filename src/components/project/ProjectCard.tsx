@@ -32,7 +32,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   const metadata = [
     { label: '기간', value: project.period },
     { label: '팀 구성', value: project.team },
-    { label: '역할', value: project.role },
+    { label: '역할', value: project.role, wide: true },
   ];
 
   return (
@@ -56,9 +56,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
         <p className="mt-2 text-muted">{project.summary}</p>
 
-        <dl className="mt-5 grid gap-3 rounded-lg border border-rule bg-surface px-3 py-3 sm:grid-cols-3 sm:gap-2 sm:px-4">
-          {metadata.map(({ label, value }) => (
-            <div key={label} className="text-sm">
+        {/* 모바일: 기간·팀 구성은 나란히, 글이 긴 역할은 한 줄 전체. sm 이상: 세 칸 */}
+        <dl className="mt-5 grid grid-cols-[3fr_2fr] gap-2 sm:grid-cols-3">
+          {metadata.map(({ label, value, wide }) => (
+            <div
+              key={label}
+              className={`rounded-lg border border-rule bg-surface px-4 py-3 text-sm ${wide ? 'col-span-2 sm:col-span-1' : ''}`}
+            >
               <dt className="font-semibold">{label}</dt>
               <dd className="mt-0.5 text-muted">{value}</dd>
             </div>
