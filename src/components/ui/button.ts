@@ -4,10 +4,6 @@ const base =
 const variants = {
   /** 흰 배경 위 외곽선 버튼 */
   outline: 'border-rule-strong bg-white text-ink hover:border-ink hover:bg-surface',
-  /** 어두운 면(사이드바) 위 외곽선 버튼 */
-  outlineDark: 'border-sidebar-button-line text-white hover:border-white hover:bg-sidebar-hover',
-  /** 강조 버튼 */
-  primary: 'border-accent bg-accent text-white hover:border-accent-strong hover:bg-accent-strong',
 } as const;
 
 export type ButtonVariant = keyof typeof variants;

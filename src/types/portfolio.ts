@@ -7,7 +7,6 @@ export interface Profile {
   email: string;
   github: string;
   /** public/ 기준 경로 */
-  resumePdf: string;
 }
 
 export type HighlightIcon = 'layers' | 'git-pull-request' | 'award';

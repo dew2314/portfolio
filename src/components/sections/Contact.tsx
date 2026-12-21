@@ -2,7 +2,6 @@ import { portfolio } from '@/data/portfolio';
 import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { ExternalLink } from '@/components/ui/ExternalLink';
 import { GithubIcon } from '@/components/ui/GithubIcon';
-import { ResumeLink } from '@/components/ui/ResumeLink';
 import { Section, SectionHeader } from '@/components/ui/SectionHeader';
 
 const textLink =
@@ -27,7 +26,6 @@ export function Contact() {
             {github.replace('https://', '')}
           </ExternalLink>
         </div>
-        <ResumeLink variant="outline" className="mt-4" />
       </div>
     </Section>
   );

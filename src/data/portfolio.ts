@@ -8,7 +8,6 @@ export const portfolio: Portfolio = {
     photo: '/images/profile.jpg',
     email: 'dltmf2314@naver.com',
     github: 'https://github.com/dew2314',
-    resumePdf: '/resume.pdf',
   },
 
   about: {
