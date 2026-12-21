@@ -2,7 +2,7 @@
 
 import { ImageIcon } from 'lucide-react';
 import Image from 'next/image';
-import { useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { formatIndex } from '@/components/layout/sections';
 import { ICON_STROKE } from '@/components/ui/icon';
 
@@ -22,7 +22,12 @@ interface ThumbnailCarouselProps {
   slides: Slide[];
 }
 
+/** 이만큼 넘게 가로로 끌면 다음·이전 장으로 넘긴다 */
 const SWIPE_THRESHOLD = 40;
+/** 이 정도 안에서 누르고 떼면 드래그가 아니라 클릭으로 본다 */
+const TAP_SLOP = 6;
+/** 처음·마지막 장에서 더 끌 때는 조금만 따라오게 해 끝임을 알린다 */
+const EDGE_RESISTANCE = 0.25;
 
 function Placeholder({ position }: { position: number }) {
   return (
@@ -39,13 +44,17 @@ function Placeholder({ position }: { position: number }) {
  * 프로젝트 썸네일 캐러셀.
  * - 아래 점(n번째 화면 보기) 버튼으로 이동, 화면 설명을 캡션에 표시
  * - 점 버튼에 포커스가 있을 때 좌우 화살표 키로 이동
- * - 터치 스와이프
+ * - 마우스 드래그·터치 스와이프 (Pointer Events). 끄는 동안 화면이 손가락·커서를 따라온다.
+ * - 사진 클릭(탭): 오른쪽 절반은 다음 장, 왼쪽 절반은 이전 장
+ *   드래그·클릭은 보조 수단이고, 점 버튼으로도 모든 장에 갈 수 있다(WCAG 2.5.7).
  * - 처음·마지막 장에서 더 넘어가지 않음 (되감기 없음)
  * - 현재 위치를 스크린 리더에 알림 (aria-live)
  */
 export function ThumbnailCarousel({ projectName, index, slides }: ThumbnailCarouselProps) {
   const [current, setCurrent] = useState(0);
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
   const count = slides.length;
   const viewportId = `project-${index}-screens`;
   const slide = slides[current];
@@ -59,20 +68,38 @@ export function ThumbnailCarousel({ projectName, index, slides }: ThumbnailCarou
     move(event.key === 'ArrowLeft' ? -1 : 1);
   };
 
-  const handleTouchStart = (event: TouchEvent) => {
-    const touch = event.touches[0];
-    swipeStart.current =
-      event.touches.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null;
+  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (count < 2 || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
   };
 
-  const handleTouchEnd = (event: TouchEvent) => {
-    const start = swipeStart.current;
-    const end = event.changedTouches[0];
-    swipeStart.current = null;
-    if (!start || !end) return;
-    const dx = end.clientX - start.x;
-    if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(end.clientY - start.y)) {
+  const followDrag = (event: PointerEvent<HTMLDivElement>) => {
+    const start = drag.current;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const atEdge = (dx > 0 && current === 0) || (dx < 0 && current === count - 1);
+    setDragX(atEdge ? dx * EDGE_RESISTANCE : dx);
+  };
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>, cancelled = false) => {
+    const start = drag.current;
+    if (!start || start.id !== event.pointerId) return;
+    drag.current = null;
+    setDragging(false);
+    setDragX(0);
+    if (cancelled) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
       move(dx < 0 ? 1 : -1);
+      return;
+    }
+    // 거의 움직이지 않았으면 클릭으로 본다: 오른쪽 절반은 다음 장, 왼쪽 절반은 이전 장
+    if (Math.abs(dx) <= TAP_SLOP && Math.abs(dy) <= TAP_SLOP) {
+      const { left, width } = event.currentTarget.getBoundingClientRect();
+      move(event.clientX - left >= width / 2 ? 1 : -1);
     }
   };
 
@@ -84,26 +111,30 @@ export function ThumbnailCarousel({ projectName, index, slides }: ThumbnailCarou
     >
       <div
         id={viewportId}
-        className="relative grid aspect-video touch-pan-y place-items-center border-b border-rule bg-surface-sunken"
-        onTouchStart={count > 1 ? handleTouchStart : undefined}
-        onTouchEnd={count > 1 ? handleTouchEnd : undefined}
-        onTouchCancel={() => {
-          swipeStart.current = null;
-        }}
+        className={`relative aspect-video touch-pan-y overflow-hidden border-b border-rule bg-surface-sunken select-none ${count > 1 ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : ''}`}
+        onPointerDown={startDrag}
+        onPointerMove={followDrag}
+        onPointerUp={(event) => endDrag(event)}
+        onPointerCancel={(event) => endDrag(event, true)}
       >
-        {slide?.exists ? (
-          <Image
-            key={slide.src}
-            src={slide.src}
-            alt={slide.alt}
-            fill
-            sizes="(min-width: 1024px) 840px, 100vw"
-            draggable={false}
-            className="object-cover"
-          />
-        ) : (
-          <Placeholder position={current} />
-        )}
+        <div
+          className={`absolute inset-0 grid place-items-center ${dragging ? '' : 'transition-transform duration-200 ease-out'}`}
+          style={{ transform: `translateX(${dragX}px)` }}
+        >
+          {slide?.exists ? (
+            <Image
+              key={slide.src}
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              sizes="(min-width: 1024px) 840px, 100vw"
+              draggable={false}
+              className="object-cover"
+            />
+          ) : (
+            <Placeholder position={current} />
+          )}
+        </div>
       </div>
 
       <figcaption className="flex items-center justify-between gap-3 border-b border-rule py-1 pr-2 pl-5 text-sm sm:pr-4 sm:pl-7">
