@@ -18,7 +18,7 @@ export function CopyEmailButton({ email, className }: { email: string; className
       <button type="button" onClick={() => copy(email)} className={`group ${className ?? ''}`}>
         <Mail aria-hidden="true" size={17} strokeWidth={ICON_STROKE} />
         <span className="group-hover:underline">{email}</span>
-        <span className="inline-flex items-center gap-1 rounded-md border border-rule bg-white px-1.5 py-0.5 text-xs font-medium text-muted">
+        <span className="inline-flex items-center gap-1 rounded-md border border-rule bg-white px-1.5 py-0.5 text-caption font-medium text-muted">
           {copied ? (
             <Check aria-hidden="true" size={13} strokeWidth={ICON_STROKE} />
           ) : (

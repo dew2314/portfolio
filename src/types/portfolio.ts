@@ -9,21 +9,14 @@ export interface Profile {
   /** public/ 기준 경로 */
 }
 
-export type HighlightIcon = 'layers' | 'git-pull-request' | 'award';
-
-export interface Highlight {
-  icon: HighlightIcon;
-  label: string;
-  value: string;
-}
-
 export interface About {
   /** 헤드라인을 줄 단위로 나눈 것 */
   headline: string[];
   /** accent 색으로 강조할 headline 줄 번호 (0부터 시작) */
   highlightLine: number;
   intro: string[];
-  highlights: Highlight[];
+  /** 한 줄 요약에 이어 보여 줄 핵심 사실 */
+  highlights: string[];
 }
 
 /** degree: 학력(학위), education: 교육(부트캠프 등) */

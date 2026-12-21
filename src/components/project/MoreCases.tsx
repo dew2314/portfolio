@@ -23,7 +23,7 @@ export function MoreCases({ id, count, projectName, children }: MoreCasesProps) 
 
   return (
     <>
-      <div id={id} hidden={!expanded} className="mt-2 space-y-2">
+      <div id={id} hidden={!expanded} className="mt-3 space-y-3">
         {children}
       </div>
       <button
@@ -31,7 +31,7 @@ export function MoreCases({ id, count, projectName, children }: MoreCasesProps) 
         aria-expanded={expanded}
         aria-controls={id}
         onClick={() => setExpanded((value) => !value)}
-        className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-rule text-sm font-medium text-ink-soft transition-colors hover:border-rule-strong hover:bg-surface hover:text-ink"
+        className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg border border-rule text-sm font-medium text-ink-soft transition-colors hover:border-rule-strong hover:bg-surface hover:text-ink"
       >
         <span className="sr-only">{projectName} 문제 해결 </span>
         {expanded ? '접기' : `케이스 ${count}개 더 보기`}

@@ -139,7 +139,7 @@ export function ThumbnailCarousel({ projectName, index, slides }: ThumbnailCarou
 
       <figcaption className="flex items-center justify-between gap-3 border-b border-rule py-1 pr-2 pl-5 text-meta sm:pr-4 sm:pl-7">
         <span aria-hidden="true" className="flex min-w-0 items-center gap-3 py-2">
-          <span className="hidden shrink-0 rounded-sm border border-rule bg-white px-2 py-0.5 font-mono text-xs font-medium text-muted sm:inline">
+          <span className="hidden shrink-0 rounded-sm border border-rule bg-white px-2 py-0.5 font-mono text-caption font-medium text-muted sm:inline">
             PROJECT / {formatIndex(index)}
           </span>
           <span className="text-ink-soft">{slide?.caption}</span>

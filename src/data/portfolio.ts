@@ -18,11 +18,7 @@ export const portfolio: Portfolio = {
       '경합 상황, 중복 요청, ID 불일치처럼 잘 보이지 않는 문제를 찾아 해결해 왔습니다.',
       'CI·Storybook·코드 리뷰로 팀의 품질 기준을 세우는 일을 좋아합니다.',
     ],
-    highlights: [
-      { icon: 'layers', label: 'PROJECTS', value: '팀 프로젝트 3개' },
-      { icon: 'git-pull-request', label: 'COLLABORATION', value: 'PR 기반 협업' },
-      { icon: 'award', label: 'AWARD', value: 'KT Cloud TECH UP 우수상' },
-    ],
+    highlights: ['팀 프로젝트 3개', 'PR 기반 협업', 'KT Cloud TECH UP 우수상'],
   },
 
   education: [

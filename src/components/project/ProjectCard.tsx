@@ -48,7 +48,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             {project.name}
           </h3>
           {project.badge && (
-            <p className="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2.5 py-0.5 text-xs leading-5 font-semibold text-accent-strong">
+            <p className="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent-soft px-2.5 py-0.5 text-caption font-semibold text-accent-strong">
               <Award aria-hidden="true" size={14} strokeWidth={ICON_STROKE} />
               {project.badge}
             </p>
@@ -91,7 +91,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
         <div className="mt-6 border-t border-rule pt-5">
           <h4 className="mb-3 font-bold">문제 해결</h4>
-          <div className="space-y-2">
+          <div className="space-y-3">
             {visibleCases.map((study, position) => (
               <CaseCard key={study.title} number={position + 1} study={study} />
             ))}

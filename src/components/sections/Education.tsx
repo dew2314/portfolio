@@ -12,7 +12,7 @@ const typeLabels: Record<EducationType, string> = {
 export function Education() {
   return (
     <Section id="education" className="mt-14 sm:mt-17">
-      <SectionHeader id="education" detail="학력 및 수상" />
+      <SectionHeader id="education" />
       <ol className="mt-5">
         {portfolio.education.map(({ period, title, type }) => (
           <li

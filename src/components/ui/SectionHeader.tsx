@@ -20,7 +20,7 @@ export function SectionEyebrow({ id, aside, bordered = false, labelId }: Eyebrow
   const { number, label } = sectionInfo(id);
   return (
     <div
-      className={`flex items-center justify-between gap-3 font-mono text-xs font-medium tracking-eyebrow uppercase ${bordered ? 'border-b border-rule pb-3.5' : ''}`}
+      className={`flex items-center justify-between gap-3 font-mono text-caption font-medium tracking-eyebrow uppercase ${bordered ? 'border-b border-rule pb-3.5' : ''}`}
     >
       <p id={labelId} className="flex items-center gap-2.5">
         <span className="text-accent">{number}</span>{' '}

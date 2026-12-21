@@ -6,7 +6,7 @@ import { tagClass } from '@/components/ui/Tag';
 export function Skills() {
   return (
     <Section id="skills" className="mt-16 sm:mt-20">
-      <SectionHeader id="skills" detail="기술 스택" />
+      <SectionHeader id="skills" />
       <p className="mt-3 text-sm text-muted">
         기술을 누르거나 마우스를 올리면 어디서 어떻게 썼는지 볼 수 있습니다.
       </p>

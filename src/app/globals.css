@@ -41,6 +41,8 @@
   --color-sidebar-fg-subtle: #a5a5a5;
 
   /* ── 글자 크기 (Tailwind 기본 xs 12 · sm 14 · base 16 · lg 18 · 2xl 24 과 함께 사용) ── */
+  --text-caption: 0.8125rem; /* 13px 작은 라벨: 섹션 머리글, 번호, 배지 */
+  --text-caption--line-height: 1.5;
   --text-nav: 0.9375rem; /* 15px 목차, 직무 */
   --text-nav--line-height: 1.5;
   --text-meta: 0.9375rem; /* 15px 보조 정보: 기간·구분, 캡션, 관련 PR 링크 */
@@ -64,8 +66,8 @@
   --tracking-name: -0.06em;
   --tracking-display: -0.055em;
   --tracking-heading: -0.04em;
-  --tracking-eyebrow: 0.12em; /* 01 / ABOUT */
-  --tracking-label: 0.15em; /* ON THIS PAGE */
+  --tracking-eyebrow: 0.06em; /* 01 / ABOUT */
+  --tracking-label: 0.08em; /* ON THIS PAGE */
 
   /* ── 행간 ───────────────────────────── */
   --leading-body: 1.7;

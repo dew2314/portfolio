@@ -15,16 +15,19 @@ const fields = [
  */
 export function CaseCard({ number, study }: { number: number; study: ProblemCase }) {
   return (
-    <article className="rounded-lg border border-rule bg-surface px-4 py-4 sm:px-5">
+    <article
+      className={`rounded-lg border border-rule bg-surface px-4 pt-4.5 sm:px-5.5 ${study.prUrl ? 'pb-2' : 'pb-4.5'}`}
+    >
+      {/* PR 링크는 누르기 쉽게 높이 44px라 글자 아래 공간이 생긴다. 그만큼 아래 여백을 줄여 위아래를 맞춘다. */}
       <h5 className="font-bold">
-        <span className="mr-1.5 font-mono text-xs font-medium text-accent">
+        <span className="mr-1.5 font-mono text-caption font-medium text-accent">
           {formatIndex(number)}
         </span>{' '}
         {study.title}
       </h5>
-      <dl className="mt-3 space-y-2">
+      <dl className="mt-3.5 space-y-1.5">
         {fields.map(({ key, label }) => (
-          <div key={key} className="grid grid-cols-[2.75rem_1fr] gap-x-2 leading-7">
+          <div key={key} className="grid grid-cols-[auto_1fr] gap-x-4 leading-6.5">
             <dt className="font-semibold text-ink">{label}</dt>
             <dd className="min-w-0 text-ink-soft">{study[key]}</dd>
           </div>
@@ -33,7 +36,7 @@ export function CaseCard({ number, study }: { number: number; study: ProblemCase
       {study.prUrl && (
         <ExternalLink
           href={study.prUrl}
-          className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-meta font-medium text-accent hover:underline"
+          className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 text-meta font-medium text-accent hover:underline"
         >
           관련 PR 보기<span className="sr-only">: {study.title}</span>
         </ExternalLink>

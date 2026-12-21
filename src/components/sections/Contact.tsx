@@ -11,7 +11,7 @@ export function Contact() {
   const { email, github } = portfolio.profile;
   return (
     <Section id="contact" className="mt-16 sm:mt-20">
-      <SectionHeader id="contact" detail="연락처" />
+      <SectionHeader id="contact" />
       <div className="mt-5 rounded-lg border border-rule bg-surface p-5 sm:p-8">
         <p className="text-2xl leading-tight font-bold tracking-heading sm:text-heading-lg">
           {portfolio.contact.message}
