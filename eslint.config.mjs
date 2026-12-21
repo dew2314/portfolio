@@ -8,7 +8,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Prettier와 충돌하는 포맷팅 규칙 끄기 (항상 마지막에 둘 것)
   prettier,
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'figma-export/**']),
+  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
 ]);
 
 export default eslintConfig;
